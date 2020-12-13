@@ -8,7 +8,7 @@ from simple_graph import Graph
 ```
 
 ## Create a graph
-There are multiple way to create a graph, the easiest one is to create an empty graph.
+There are multiple ways to create a graph, the easiest one is to create an empty graph.
 
 ```python
 G = Graph()
@@ -20,7 +20,7 @@ You can also create a graph from a list of edges.
 G = Graph([(1, 2), (2, 3), (1, 3)])
 ```
 
-Another way is create a graph from a neighbor structure. A neighor structure represents the neighbors of each node.
+Another way is to create a graph from a neighbor dict. A neighor dict records the neighbors of each node.
 
 ```python
 G = Graph({1: [2, 3], 2: [3]})
@@ -36,7 +36,7 @@ G = Graph({1: [2, 3], 2: [3]}, undirected = False)
 
 You can also load a graph from a file.
 
-Consider a file test.txt
+Consider there is a file test.txt
 ```csv
 1,2
 2,3
@@ -60,7 +60,7 @@ The output will be
 ```
 You can easily find out the vertices and edges in your graph.
 
-## Add/remove a vertex
+## Add/remove/check a vertex
 
 When you want to add a vertex, you can use __add_vertex__ method.
 
@@ -86,14 +86,22 @@ Now check the graph again.
 
 You can find not just the vertex '1' is removed from the graph, but also the edges related to vertex '1'.
 
-## Add/remove an edge
+We can check a vertex by calling __has_vertex__ method.
+
+```python
+G.has_vertex('2')
+```
+
+It will return True.
+
+## Add/remove/check an edge
 
 When you want to add an edge, you can use __add_edge__ method.
 ```python
 G.add_edge('2', '4')
 ```
 
-Now check the new graph, you will find the new edge ('2', '3') has been added to the graph.
+Now check the new graph, you will find the new edge ('2', '4') has been added to the graph.
 ```shell
 {'V': ['2', '3', '4'], 'E': [('2', '3'), ('2', '4')]}
 ```
@@ -108,7 +116,6 @@ Now check the new graph
 {'V': ['2', '3', '4'], 'E': [('2', '3')]}
 ```
 
-## check an edge
 We can check if an edge in the graph by calling __has_edge__ method.
 
 ```python
@@ -183,7 +190,7 @@ You will get [['a', 'd', 'c', 'b'], ['a', 'f', 'd', 'c', 'b']] as result.
 
 ## degree / density / diameter
 
-degree, density and diameter are common statistics for a graph.
+Degree, density and diameter are common statistics for a graph.
 
 We can call __degree__, __density__ and __diameter__ methods to get those information.
 

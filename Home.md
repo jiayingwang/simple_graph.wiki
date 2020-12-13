@@ -1,7 +1,7 @@
 Welcome to the simple_graph wiki!
 # Usage
 
-## load the Graph from simple_graph
+## import Graph
 
 ```python
 from simple_graph import Graph
